@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020644-9AA9-LanierBeguinotRioulMaximalQuantumReversePinsker",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite-dimensional complex Hilbert space, let $\\rho$ and $\\sigma$ be density matrices with $\\sigma$ invertible. Let $f\\colon[0,\\infty)\\to\\mathbb{R}$ be convex with $f(1)=0$. Set $A=\\sigma^{-1/2}\\rho\\sigma^{-1/2}$ and let $m$ and $M$ be its smallest and largest eigenvalues. Define\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\!\\left(\\sigma^{1/2}f(A)\\sigma^{1/2}\\right).\n$$\nDoes Eq. (50) hold for the maximal quantum $f$-divergence for every such dimension, generator and pair of states when condition (49), $|\\rho-\\sigma|\\leq\\rho+\\sigma$, is omitted? The conjectured inequality is\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)\\leq\n\\frac{\\|\\rho-\\sigma\\|_1}{2}\n\\left(\\frac{f(m)}{1-m}+\\frac{f(M)}{M-1}\\right).\n$$",
+          "title": "Lanier–Béguinot–Rioul conjecture on the reverse Pinsker bound for maximal quantum f-divergence",
+          "value": "The conjecture tests whether the trace norm and the two extreme eigenvalues of the relative matrix give the proposed upper bound on maximal quantum f-divergence for arbitrary state pairs."
+        },
+        "zh": {
+          "statement": "设 $\\rho$ 和 $\\sigma$ 为有限维复希尔伯特空间上的密度矩阵，其中 $\\sigma$ 可逆。设 $f\\colon[0,\\infty)\\to\\mathbb{R}$ 为凸函数，且 $f(1)=0$。令 $A=\\sigma^{-1/2}\\rho\\sigma^{-1/2}$，以 $m$ 和 $M$ 分别表示其最小及最大特征值。定义\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\!\\left(\\sigma^{1/2}f(A)\\sigma^{1/2}\\right).\n$$\n省去式 (49) 的条件 $|\\rho-\\sigma|\\leq\\rho+\\sigma$ 后，对所有这样的维数、生成函数及态对，式 (50) 对极大量子 $f$-散度是否仍成立？所猜想的不等式为\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)\\leq\n\\frac{\\|\\rho-\\sigma\\|_1}{2}\n\\left(\\frac{f(m)}{1-m}+\\frac{f(M)}{M-1}\\right).\n$$",
+          "title": "Lanier–Béguinot–Rioul 关于极大量子 f-散度的反向 Pinsker 界的猜想",
+          "value": "此猜想检验对任意态对，能否仅用态差的迹范数及相对矩阵的两个谱端点给出所述的极大量子 f-散度上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dimitri Lanier",
+          "Julien Béguinot",
+          "Olivier Rioul"
+        ],
+        "locator": "§III-C, PDF p. 5, third bullet in the comparison following Eq. (55), on omitting condition (49) from the bound (50).",
+        "path": "README.md",
+        "prior_credit": "Lanier, Béguinot and Rioul proposed omitting condition (49) in the cited preprint. The pinned TrureTuring declaration refutes the maximal-divergence instance with a two-dimensional pair and the operator-convex generator f(x)=(x−1)². The same pair satisfies (49) and violates (50).",
+        "revision": "f3c8e928ae22f57dca5cdeceaf572bc5c75a2f9c",
+        "sha256": "ffbab283b3233e5acfe65ff1270bc77c18379237a01d8ce51ce9db9ce4d328a1"
+      },
+      "state": "preparing",
+      "target_digest": "bdd853091d5a80a2b85bfc4dc92f242b811887036f5fa09add0199b7073e7764"
+    }
+  }
 }
