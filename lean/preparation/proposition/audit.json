@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Trace one excludes the empty dimension. A singular first state is allowed and the second state remains invertible.",
+      "clause": "dimension-and-states",
+      "conclusion": "Each admissible pair is required to satisfy the upper bound on the divergence in the order of arguments given by the source.",
+      "definitions": "Finite matrix indices represent a basis of the finite-dimensional complex Hilbert space. Trace one and matrix positivity define density matrices.",
+      "dependencies": "Mathlib supplies finite complex matrices, the matrix positivity predicates and trace used for the state domain.",
+      "hypotheses": "Both states have unit trace. Positive semidefiniteness of the first and positive definiteness of the second express the invertible second-state hypothesis.",
+      "nonvacuity": "The normalized identity is an admissible second state in each positive dimension, and the fixed witness provides distinct states in dimension two.",
+      "quantifiers": "The claim ranges over every natural dimension and both complex matrices of that size, with a universally quantified generator.",
+      "scope_and_credit": "Section one, definition two and theorem one on page one supply the dimension and state assumptions used in the authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint zero lies in the domain and is allowed. Values below zero are outside the spectrum of the relative matrix.",
+      "clause": "generator",
+      "conclusion": "The same generator is evaluated inside the maximal divergence and at both endpoints in the proposed upper bound.",
+      "definitions": "Convexity is on the closed nonnegative half-line. The full real domain is the Lean representation used by spectral functional calculus.",
+      "dependencies": "Mathlib provides convexity on a set, and the finite self-adjoint spectral calculus evaluates the function on the actual spectrum.",
+      "hypotheses": "Convexity on nonnegative arguments and normalization at one are precisely the two generator premises in the frozen target.",
+      "nonvacuity": "The normalized quadratic used in the pinned counterexample is convex and vanishes at one, so the generator premises have an admissible witness.",
+      "quantifiers": "Each finite dimension is paired with every real function whose restriction satisfies the generator hypotheses.",
+      "scope_and_credit": "The generator conditions are from the introduction on page one. The centered square used by the fixed witness is explicitly identified as a generator in the second example on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite real spectrum permits spectral evaluation at zero even for a generator whose values at the boundary require separate consideration. Equal states give the identity argument and divergence zero.",
+      "clause": "maximal-divergence",
+      "conclusion": "The real part of the trace equals the real-valued maximal divergence because the spectral value and its congruence are Hermitian.",
+      "definitions": "The relative matrix is the congruence of the first state by the inverse positive square root of the second state. The outer square roots and the matrix trace implement equation four.",
+      "dependencies": "The definition uses the Mathlib matrix square root, inversion, trace and continuous functional calculus on the finite self-adjoint spectrum.",
+      "hypotheses": "The positive definite second state makes its square root invertible. Positivity of the first state makes the relative matrix positive semidefinite.",
+      "nonvacuity": "The pinned qubit witness has relative eigenvalues four fifths and six fifths, and its maximal divergence is one twenty-fifth.",
+      "quantifiers": "The spectral trace expression applies to every admissible generator and pair of states in the quantified dimension.",
+      "scope_and_credit": "Theorem one, equation four on page one is the authors’ maximal divergence formula. The fixed Trureturing declaration uses the same expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The norm remains defined at singular differences and equals zero for equal states.",
+      "clause": "trace-norm",
+      "conclusion": "The bound uses half the trace norm in equation fifty. The absolute difference in condition forty-nine was compared in matrix order.",
+      "definitions": "The trace of the positive square root of the adjoint product is the trace norm. For the Hermitian state difference it is the trace of its absolute value, as in equation twenty-six.",
+      "dependencies": "Mathlib supplies adjoint, positive matrix square root and trace. The fixed proof’s trace norm specialization has the same body.",
+      "hypotheses": "The difference is Hermitian by state positivity, which suffices to identify its absolute value with the positive square root used in the norm.",
+      "nonvacuity": "The pinned witness has a nonzero trace norm of twenty-four one-hundred-twenty-fifths, and therefore tests the nondegenerate bound.",
+      "quantifiers": "The trace norm is defined for every square complex matrix and used on the difference of each quantified pair of states.",
+      "scope_and_credit": "Equation twenty-six on page two defines the norm here. Equation forty-nine appears to identify the condition omitted by the conjecture on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For distinct states the denominators are strictly positive. For equal states the two endpoints are one, the generator there vanishes and Lean totalized real division makes the bound zero.",
+      "clause": "spectral-endpoints-and-boundary",
+      "conclusion": "The first ratio divides the generator at the least eigenvalue by one minus that eigenvalue. The second divides the generator at the greatest eigenvalue by that eigenvalue minus one.",
+      "definitions": "Infimum and supremum of the finite real spectrum are its smallest and largest eigenvalues. The positive weights from the second state give their weighted mean at one.",
+      "dependencies": "Mathlib provides real spectra and their infimum and supremum. The finite relative matrix is self-adjoint by positivity and congruence.",
+      "hypotheses": "Trace one for each state gives the weighted mean at one. Positive definiteness of the second state makes each spectral weight strictly positive.",
+      "nonvacuity": "The fixed witness has endpoints four fifths and six fifths, so both denominators are strictly positive in the refutation.",
+      "quantifiers": "The least and greatest eigenvalues are computed separately for the relative matrix of every admissible pair.",
+      "scope_and_credit": "The endpoints are from equation fifty-one on page four. The equal-state convention explains how the frozen target extends the printed ratios at the collapsed interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct states give the printed ratios with nonzero denominators. The equal-state case is covered by the stated zero convention.",
+      "clause": "unrestricted-upper-bound",
+      "conclusion": "The conclusion is a non-strict upper bound on the maximal divergence. The fixed theorem proves the negation of precisely that proposition.",
+      "definitions": "The left side is equation four and the right side is the trace-norm bound of equation fifty with equation fifty-one’s endpoints.",
+      "dependencies": "The formal target uses Mathlib. The fixed public result refutes its upstream claim, after matching both definitions and all premises.",
+      "hypotheses": "The universally quantified implication retains convexity, normalization, positivity and both trace-one constraints. Its premises omit the matrix order condition.",
+      "nonvacuity": "The fixed two-dimensional counterexample yields one twenty-fifth on the left and twenty-four six-hundred-twenty-fifths on the right, with the published order condition satisfied.",
+      "quantifiers": "The positive target is universally quantified in dimension, generator and state pair. A single admissible witness can disprove it.",
+      "scope_and_credit": "The first and third comparison bullets of section three C on page five establish the maximal-divergence scope and the original conjecture. The pinned Trureturing result supplies the later disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ebc4e6db6675f93eff23cccb868d285565d5055ecbce337754988474f6ecf250",
+  "repository": "lean4human/L4H-20261210-020644-9AA9-LanierBeguinotRioulMaximalQuantumReversePinsker",
+  "reviewer_operation": "site-review-PEAqFiAqrdjJKzdF-S6jtzO3YNcn5nbsrEYH_Sq341k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the finite-dimensional states and their trace conditions, the generator domain and normalization, the maximal divergence formula, the trace norm, the spectral endpoints and collapsed interval, and the upper bound with the order hypothesis removed. The first and third comparison bullets on page five of the authors’ arXiv version one identify the maximal case and the omission question. Equations four, twenty-six and forty-nine through fifty-one supply the definitions and bound. The fixed upstream result is a later disproof of the stored positive proposition.",
+  "source_digest": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3",
+  "target_id": "proposition"
+}
