@@ -24,6 +24,30 @@
           "value": "此猜想检验对任意态对，能否仅用态差的迹范数及相对矩阵的两个谱端点给出所述的极大量子 f-散度上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The trace-one states give a positive weighted mean of one for the eigenvalues of the relative matrix. Thus the extremes strictly straddle one for distinct states, and zero can be the least eigenvalue. For equal states the relative matrix is the identity and the divergence and the Lean bound both vanish under totalized real division.",
+        "correspondence": {
+          "conclusion": "The stored proposition asserts that the maximal quantum divergence is at most half the trace norm of the state difference multiplied by the sum of the two endpoint chord ratios.",
+          "correspondence": "The finite complex matrix formulation uses the positive matrix square root and its inverse, continuous functional calculus on the finite real spectrum, and trace values read in the reals. Spectral infimum and supremum recover the extreme eigenvalues.",
+          "definitions": "Equation four gives the trace formula with the positive square root of the second state on both sides. Equation twenty-six defines the trace norm of the state difference. Equations fifty and fifty-one specify the bound and the extreme eigenvalues of the relative matrix.",
+          "hypotheses": "The real generator is convex on the nonnegative half-line and vanishes at one. Both states are positive semidefinite with unit trace, and the second state is invertible. The conjecture drops the matrix order constraint on the absolute difference.",
+          "reviewer": "site-review-PEAqFiAqrdjJKzdF-S6jtzO3YNcn5nbsrEYH_Sq341k",
+          "scope": "This is the maximal divergence case expressly identified in the authors’ comparison. The paper states the conjecture for quantum divergences generally. The fixed counterexample also falls within that broader claim, since its quadratic generator is operator convex and the paper’s theorem two supplies data processing for the maximal divergence with that generator.",
+          "source_statement": "On page five of arXiv version one, the third comparison bullet in section three C asks whether equation fifty remains valid without condition forty-nine. The first bullet explicitly includes maximal quantum divergence."
+        },
+        "dependencies": "The target uses Mathlib complex matrices, matrix order, convexity, trace, spectrum and functional calculus. The later proof cites the fixed Trureturing refutation and its trace norm definition.",
+        "domains": "The dimension is a natural number and the trace-one hypotheses exclude dimension zero. The real function represents the generator by its restriction to the nonnegative half-line. The relative matrix is positive semidefinite, so its spectrum only uses the stated domain.",
+        "evidence": {
+          "audit_sha256": "338a36d848fbbad9f2eb006489a5bae8870f612bdb3ec5d2e1a623ff5de2039d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ebc4e6db6675f93eff23cccb868d285565d5055ecbce337754988474f6ecf250"
+        },
+        "nonvacuity": "Trace-one states exist in every positive dimension. The pinned qubit example uses distinct admissible states, a positive definite second state and a strictly positive relative matrix whose endpoints lie strictly on opposite sides of one.",
+        "preparer": "site-publication-a476bc3c72e9b208356e6376ad7bcffe45299512",
+        "reviewer": "site-review-PEAqFiAqrdjJKzdF-S6jtzO3YNcn5nbsrEYH_Sq341k",
+        "source_sha256": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3",
+        "target_digest": "bdd853091d5a80a2b85bfc4dc92f242b811887036f5fa09add0199b7073e7764"
+      },
       "source": {
         "authors": [
           "Dimitri Lanier",
@@ -36,7 +60,7 @@
         "revision": "a476bc3c72e9b208356e6376ad7bcffe45299512",
         "sha256": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bdd853091d5a80a2b85bfc4dc92f242b811887036f5fa09add0199b7073e7764"
     }
   }

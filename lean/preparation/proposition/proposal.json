@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite-dimensional complex Hilbert space, let $\\rho$ and $\\sigma$ be density matrices with $\\sigma$ invertible.",
+      "id": "dimension-and-states",
+      "lean_fragment": "  ∀ (n : ℕ) (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici 0) f → f 1 = 0 →\n    ∀ ρ σ : Matrix (Fin n) (Fin n) ℂ, ρ.PosSemidef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $f\\colon[0,\\infty)\\to\\mathbb{R}$ be convex with $f(1)=0$.",
+      "id": "generator",
+      "lean_fragment": "  ∀ (n : ℕ) (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici 0) f → f 1 = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $A=\\sigma^{-1/2}\\rho\\sigma^{-1/2}$ and let $m$ and $M$ be its smallest and largest eigenvalues. Define\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\!\\left(\\sigma^{1/2}f(A)\\sigma^{1/2}\\right).\n$$",
+      "id": "maximal-divergence",
+      "lean_fragment": "noncomputable def LanierBeguinotRioulReversePinsker.maxDivergence {n : ℕ}\n    (f : ℝ → ℝ) (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt σ * cfc f ((CFC.sqrt σ)⁻¹ * ρ * (CFC.sqrt σ)⁻¹) * CFC.sqrt σ).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The norm is the trace norm $\\|X\\|_1=\\operatorname{Tr}\\sqrt{X^\\dagger X}$, and the order in (49) is the Löwner order.",
+      "id": "trace-norm",
+      "lean_fragment": "noncomputable def LanierBeguinotRioulReversePinsker.traceNorm {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct states the spectral endpoints satisfy $0\\leq m<1<M$. For $\\rho=\\sigma$, both sides are taken to be $0$, as in Lean with totalized real division.",
+      "id": "spectral-endpoints-and-boundary",
+      "lean_fragment": "  let relative := (CFC.sqrt σ)⁻¹ * ρ * (CFC.sqrt σ)⁻¹\n  let m := sInf (spectrum ℝ relative)\n  let M := sSup (spectrum ℝ relative)\n  LanierBeguinotRioulReversePinsker.traceNorm (ρ - σ) / 2 *\n    (f m / (1 - m) + f M / (M - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does Eq. (50) hold for the maximal quantum $f$-divergence for every such dimension, generator and pair of states when condition (49), $|\\rho-\\sigma|\\leq\\rho+\\sigma$, is omitted? The conjectured inequality is\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)\\leq\n\\frac{\\|\\rho-\\sigma\\|_1}{2}\n\\left(\\frac{f(m)}{1-m}+\\frac{f(M)}{M-1}\\right).\n$$",
+      "id": "unrestricted-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici 0) f → f 1 = 0 →\n    ∀ ρ σ : Matrix (Fin n) (Fin n) ℂ, ρ.PosSemidef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 →\n      LanierBeguinotRioulReversePinsker.maxDivergence f ρ σ ≤\n        LanierBeguinotRioulReversePinsker.reversePinskerBound f ρ σ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a476bc3c72e9b208356e6376ad7bcffe45299512",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement spells out the maximal quantum divergence case of the conjecture, using the spectral definition of the divergence, its trace norm bound, and the convention for equal states.",
+      "credit": "Dimitri Lanier, Julien Béguinot and Olivier Rioul proposed the conjecture in January 2025. Trureturing later supplied a formal refutation using two states in dimension two and the operator convex generator obtained by squaring the difference between its input and one. The same states satisfy the order condition in the printed theorem and violate its bound.",
+      "motivation": "The authors ask whether the trace norm of the difference of two quantum states and the extreme eigenvalues of their relative matrix give the proposed upper bound after dropping the order condition on the absolute difference.",
+      "statement": "For a finite-dimensional complex Hilbert space, let $\\rho$ and $\\sigma$ be density matrices with $\\sigma$ invertible. Let $f\\colon[0,\\infty)\\to\\mathbb{R}$ be convex with $f(1)=0$. Set $A=\\sigma^{-1/2}\\rho\\sigma^{-1/2}$ and let $m$ and $M$ be its smallest and largest eigenvalues. Define\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\!\\left(\\sigma^{1/2}f(A)\\sigma^{1/2}\\right).\n$$\nDoes Eq. (50) hold for the maximal quantum $f$-divergence for every such dimension, generator and pair of states when condition (49), $|\\rho-\\sigma|\\leq\\rho+\\sigma$, is omitted? The conjectured inequality is\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)\\leq\n\\frac{\\|\\rho-\\sigma\\|_1}{2}\n\\left(\\frac{f(m)}{1-m}+\\frac{f(M)}{M-1}\\right).\n$$",
+      "title": "Lanier–Béguinot–Rioul conjecture on the reverse Pinsker bound for maximal quantum f-divergence"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确了原猜想中的极大量子散度情形，包括散度的谱定义、以迹范数写出的上界以及两态相同时的约定。",
+      "credit": "Dimitri Lanier、Julien Béguinot 和 Olivier Rioul 于二〇二五年一月提出此猜想。Trureturing 随后给出形式化否证，采用一对二维量子态和把自变量与一的差平方所得的算子凸生成函数。这对态满足论文所刊定理的矩阵序条件，仍违反其上界。",
+      "motivation": "原作者问，省去对量子态差绝对值的矩阵序条件后，能否仍凭态差的迹范数及相对矩阵的两个极端特征值给出所猜想的上界。",
+      "statement": "设 $\\rho$ 和 $\\sigma$ 为有限维复希尔伯特空间上的密度矩阵，其中 $\\sigma$ 可逆。设 $f\\colon[0,\\infty)\\to\\mathbb{R}$ 为凸函数，且 $f(1)=0$。令 $A=\\sigma^{-1/2}\\rho\\sigma^{-1/2}$，以 $m$ 和 $M$ 分别表示其最小及最大特征值。定义\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)=\\operatorname{Tr}\\!\\left(\\sigma^{1/2}f(A)\\sigma^{1/2}\\right).\n$$\n省去式 (49) 的条件 $|\\rho-\\sigma|\\leq\\rho+\\sigma$ 后，对所有这样的维数、生成函数及态对，式 (50) 对极大量子 $f$-散度是否仍成立？所猜想的不等式为\n$$\nD_f^{\\max}(\\rho\\Vert\\sigma)\\leq\n\\frac{\\|\\rho-\\sigma\\|_1}{2}\n\\left(\\frac{f(m)}{1-m}+\\frac{f(M)}{M-1}\\right).\n$$",
+      "title": "Lanier–Béguinot–Rioul 关于极大量子 f-散度的反向 Pinsker 界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020644-9AA9-LanierBeguinotRioulMaximalQuantumReversePinsker",
+  "review_scope": {
+    "boundary_cases": "The trace-one states give a positive weighted mean of one for the eigenvalues of the relative matrix. Thus the extremes strictly straddle one for distinct states, and zero can be the least eigenvalue. For equal states the relative matrix is the identity and the divergence and the Lean bound both vanish under totalized real division.",
+    "correspondence": {
+      "conclusion": "The stored proposition asserts that the maximal quantum divergence is at most half the trace norm of the state difference multiplied by the sum of the two endpoint chord ratios.",
+      "correspondence": "The finite complex matrix formulation uses the positive matrix square root and its inverse, continuous functional calculus on the finite real spectrum, and trace values read in the reals. Spectral infimum and supremum recover the extreme eigenvalues.",
+      "definitions": "Equation four gives the trace formula with the positive square root of the second state on both sides. Equation twenty-six defines the trace norm of the state difference. Equations fifty and fifty-one specify the bound and the extreme eigenvalues of the relative matrix.",
+      "hypotheses": "The real generator is convex on the nonnegative half-line and vanishes at one. Both states are positive semidefinite with unit trace, and the second state is invertible. The conjecture drops the matrix order constraint on the absolute difference.",
+      "reviewer": "site-review-PEAqFiAqrdjJKzdF-S6jtzO3YNcn5nbsrEYH_Sq341k",
+      "scope": "This is the maximal divergence case expressly identified in the authors’ comparison. The paper states the conjecture for quantum divergences generally. The fixed counterexample also falls within that broader claim, since its quadratic generator is operator convex and the paper’s theorem two supplies data processing for the maximal divergence with that generator.",
+      "source_statement": "On page five of arXiv version one, the third comparison bullet in section three C asks whether equation fifty remains valid without condition forty-nine. The first bullet explicitly includes maximal quantum divergence."
+    },
+    "dependencies": "The target uses Mathlib complex matrices, matrix order, convexity, trace, spectrum and functional calculus. The later proof cites the fixed Trureturing refutation and its trace norm definition.",
+    "domains": "The dimension is a natural number and the trace-one hypotheses exclude dimension zero. The real function represents the generator by its restriction to the nonnegative half-line. The relative matrix is positive semidefinite, so its spectrum only uses the stated domain.",
+    "nonvacuity": "Trace-one states exist in every positive dimension. The pinned qubit example uses distinct admissible states, a positive definite second state and a strictly positive relative matrix whose endpoints lie strictly on opposite sides of one.",
+    "preparer": "site-publication-a476bc3c72e9b208356e6376ad7bcffe45299512",
+    "reviewer": "site-review-PEAqFiAqrdjJKzdF-S6jtzO3YNcn5nbsrEYH_Sq341k",
+    "source_sha256": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3",
+    "target_digest": "bdd853091d5a80a2b85bfc4dc92f242b811887036f5fa09add0199b7073e7764"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dimitri Lanier",
+      "Julien Béguinot",
+      "Olivier Rioul"
+    ],
+    "locator": "PDF page 5, section three C, third comparison bullet after equation 55. The conjecture drops condition 49 from the bound in equation 50.",
+    "path": "README.md",
+    "prior_credit": "Lanier, Béguinot and Rioul conjectured that condition 49 could be dropped. The fixed Trureturing result refutes the maximal-divergence case using two states of dimension two and the operator-convex generator that squares the difference from one. The same states satisfy condition 49 and violate the bound in equation 50.",
+    "revision": "a476bc3c72e9b208356e6376ad7bcffe45299512",
+    "sha256": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3"
+  },
+  "source_digest": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3",
+  "sources": {
+    "README.md": {
+      "sha256": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix MatrixOrder ComplexOrder\n\n/-- The trace norm of a square complex matrix. -/\nnoncomputable def LanierBeguinotRioulReversePinsker.traceNorm {n : ℕ}\n    (A : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt (Aᴴ * A)).trace\n\n/-- The maximal quantum f-divergence in Eq. (4). -/\nnoncomputable def LanierBeguinotRioulReversePinsker.maxDivergence {n : ℕ}\n    (f : ℝ → ℝ) (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  RCLike.re (CFC.sqrt σ * cfc f ((CFC.sqrt σ)⁻¹ * ρ * (CFC.sqrt σ)⁻¹) * CFC.sqrt σ).trace\n\n/-- The right-hand side of Eq. (50). -/\nnoncomputable def LanierBeguinotRioulReversePinsker.reversePinskerBound {n : ℕ}\n    (f : ℝ → ℝ) (ρ σ : Matrix (Fin n) (Fin n) ℂ) : ℝ :=\n  let relative := (CFC.sqrt σ)⁻¹ * ρ * (CFC.sqrt σ)⁻¹\n  let m := sInf (spectrum ℝ relative)\n  let M := sSup (spectrum ℝ relative)\n  LanierBeguinotRioulReversePinsker.traceNorm (ρ - σ) / 2 *\n    (f m / (1 - m) + f M / (M - 1))\n\n/-- The conjecture for maximal quantum f-divergence with Eq. (49) omitted. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (f : ℝ → ℝ), ConvexOn ℝ (Set.Ici 0) f → f 1 = 0 →\n    ∀ ρ σ : Matrix (Fin n) (Fin n) ℂ, ρ.PosSemidef → ρ.trace = 1 → σ.PosDef → σ.trace = 1 →\n      LanierBeguinotRioulReversePinsker.maxDivergence f ρ σ ≤\n        LanierBeguinotRioulReversePinsker.reversePinskerBound f ρ σ\n",
+    "state": "preparing",
+    "target_digest": "bdd853091d5a80a2b85bfc4dc92f242b811887036f5fa09add0199b7073e7764"
+  },
+  "target_id": "proposition"
+}
