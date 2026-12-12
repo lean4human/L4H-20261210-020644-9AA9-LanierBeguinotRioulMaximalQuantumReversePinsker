@@ -30,11 +30,11 @@
           "Julien Béguinot",
           "Olivier Rioul"
         ],
-        "locator": "§III-C, PDF p. 5, third bullet in the comparison following Eq. (55), on omitting condition (49) from the bound (50).",
+        "locator": "PDF page 5, section three C, third comparison bullet after equation 55. The conjecture drops condition 49 from the bound in equation 50.",
         "path": "README.md",
-        "prior_credit": "Lanier, Béguinot and Rioul proposed omitting condition (49) in the cited preprint. The pinned TrureTuring declaration refutes the maximal-divergence instance with a two-dimensional pair and the operator-convex generator f(x)=(x−1)². The same pair satisfies (49) and violates (50).",
-        "revision": "f3c8e928ae22f57dca5cdeceaf572bc5c75a2f9c",
-        "sha256": "ffbab283b3233e5acfe65ff1270bc77c18379237a01d8ce51ce9db9ce4d328a1"
+        "prior_credit": "Lanier, Béguinot and Rioul conjectured that condition 49 could be dropped. The fixed Trureturing result refutes the maximal-divergence case using two states of dimension two and the operator-convex generator that squares the difference from one. The same states satisfy condition 49 and violate the bound in equation 50.",
+        "revision": "a476bc3c72e9b208356e6376ad7bcffe45299512",
+        "sha256": "97e9a210bb1ee26260bb5724ea002b841a9f2a0a4695feeed5eb2046c3affda3"
       },
       "state": "preparing",
       "target_digest": "bdd853091d5a80a2b85bfc4dc92f242b811887036f5fa09add0199b7073e7764"
